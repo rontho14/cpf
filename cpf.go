@@ -14,17 +14,37 @@ func cpf(cpf string) {
 
 func validate(cpf string) (string, error) {
 	formatError := errors.New("invalid format")
-	if len(cpf) != 14 {
-		return "", formatError
-	}
-// switch case in order to get it all together an allow just number CPFs
-	}
-	c1 := strings.ReplaceAll(cpf, ".", "")
-	c2 := strings.ReplaceAll(c1, "-", "")
 
-	if len(c2) != 11 {
+	// checks if too big
+	if len(cpf) > 14 {
 		return "", formatError
 	}
 
-	return c2, nil
+	// checks if its a formatted cpf and removes special characters
+	if string(cpf[3]) == "." && string(cpf[7]) == "." && string(cpf[11]) == "-" {
+		cpf = strings.ReplaceAll(cpf, ".", "")
+		cpf = strings.ReplaceAll(cpf, "-", "")
+	}
+
+	prev := 0
+	count := 0
+
+	for n, v := range cpf {
+		if v < '1' || v > '9' {
+			return "", errors.New("Non numeric values")
+		}
+		if n != 0 && int(v) == prev {
+			count++
+		}
+		prev = int(v)
+		if count == 10 {
+			return "", errors.New("All equal not allowed")
+		}
+	}
+
+	if len(cpf) != 11 {
+		return "", formatError
+	}
+
+	return cpf, nil
 }
