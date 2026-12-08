@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -10,6 +11,10 @@ func cpf(cpf string) {
 	for _, r := range cpf {
 		fmt.Println(string(r))
 	}
+}
+
+func runeToInt(x rune) int {
+	return int(x) - 48
 }
 
 func validate(cpf string) (string, error) {
@@ -30,7 +35,7 @@ func validate(cpf string) (string, error) {
 	count := 0
 
 	for n, v := range cpf {
-		if v < '1' || v > '9' {
+		if v < '0' || v > '9' {
 			return "", errors.New("Non numeric values")
 		}
 		if n != 0 && int(v) == prev {
@@ -46,5 +51,47 @@ func validate(cpf string) (string, error) {
 		return "", formatError
 	}
 
-	return cpf, nil
+	x := cpf[:9]
+	w := 10
+	sum := 0
+	d1 := 0
+	d2 := 0
+
+	for _, v := range x {
+		p := runeToInt(v) * w
+		sum += p
+		w--
+	}
+
+	r := sum % 11
+
+	if r == 0 || r == 1 {
+		d1 = 0
+	} else {
+		d1 = 11 - r
+	}
+	x += strconv.Itoa(d1)
+
+	w = 11
+	sum = 0
+	for _, v := range x {
+		p := runeToInt(v) * w
+		sum += p
+		w--
+	}
+
+	r = sum % 11
+
+	if r == 0 || r == 1 {
+		d2 = 0
+	} else {
+		d2 = 11 - r
+	}
+	x += strconv.Itoa(d2)
+
+	if cpf == x {
+		return "Valid", nil
+	} else {
+		return "", errors.New("CPF Not Valid!")
+	}
 }
