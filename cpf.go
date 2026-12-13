@@ -14,8 +14,8 @@ func cpf(cpf string) {
 	}
 }
 
-func runeToInt(x rune) int {
-	return int(x) - 48
+func runeToInt(r rune) int {
+	return int(r) - 48
 }
 
 func validate(cpf string) (string, error) {
@@ -48,7 +48,7 @@ func validate(cpf string) (string, error) {
 		}
 		prev = int(v)
 		if count == 10 {
-			return "", formatError
+			return "", errors.New("All equal not valid")
 		}
 	}
 
