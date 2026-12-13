@@ -3,7 +3,7 @@ package main
 import "fmt"
 
 func main() {
-	ini := "00000000191"
+	ini := generate()
 	cpf, err := validate(ini)
 	if err != nil {
 		fmt.Println("error: ", err)

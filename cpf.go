@@ -3,6 +3,7 @@ package main
 import (
 	"errors"
 	"fmt"
+	"math/rand/v2"
 	"strconv"
 	"strings"
 )
@@ -26,7 +27,7 @@ func validate(cpf string) (string, error) {
 	}
 
 	// checks if its a formatted cpf and removes special characters
-	if len(cpf) > 3 && len(cpf) > 7 && len(cpf) > 11 {
+	if len(cpf) > 2 && len(cpf) > 6 && len(cpf) > 10 {
 		if string(cpf[3]) == "." && string(cpf[7]) == "." && string(cpf[11]) == "-" {
 			cpf = strings.ReplaceAll(cpf, ".", "")
 			cpf = strings.ReplaceAll(cpf, "-", "")
@@ -76,7 +77,6 @@ func digit(cpf string) string {
 			w--
 		}
 		r := sum % 11
-
 		if r > 1 {
 			d = 11 - r
 		}
@@ -84,4 +84,13 @@ func digit(cpf string) string {
 		w = 11
 	}
 	return x
+}
+
+func generate() string {
+	cpf := ""
+	for range 9 {
+		n := rand.IntN(10)
+		cpf += strconv.Itoa(n)
+	}
+	return digit(cpf)
 }
