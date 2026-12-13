@@ -26,9 +26,13 @@ func validate(cpf string) (string, error) {
 	}
 
 	// checks if its a formatted cpf and removes special characters
-	if string(cpf[3]) == "." && string(cpf[7]) == "." && string(cpf[11]) == "-" {
-		cpf = strings.ReplaceAll(cpf, ".", "")
-		cpf = strings.ReplaceAll(cpf, "-", "")
+	if len(cpf) > 3 && len(cpf) > 7 && len(cpf) > 11 {
+		if string(cpf[3]) == "." && string(cpf[7]) == "." && string(cpf[11]) == "-" {
+			cpf = strings.ReplaceAll(cpf, ".", "")
+			cpf = strings.ReplaceAll(cpf, "-", "")
+		}
+	} else {
+		return "", formatError
 	}
 
 	prev := 0
@@ -51,47 +55,33 @@ func validate(cpf string) (string, error) {
 		return "", formatError
 	}
 
-	x := cpf[:9]
-	w := 10
-	sum := 0
-	d1 := 0
-	d2 := 0
-
-	for _, v := range x {
-		p := runeToInt(v) * w
-		sum += p
-		w--
-	}
-
-	r := sum % 11
-
-	if r == 0 || r == 1 {
-		d1 = 0
-	} else {
-		d1 = 11 - r
-	}
-	x += strconv.Itoa(d1)
-
-	w = 11
-	sum = 0
-	for _, v := range x {
-		p := runeToInt(v) * w
-		sum += p
-		w--
-	}
-
-	r = sum % 11
-
-	if r == 0 || r == 1 {
-		d2 = 0
-	} else {
-		d2 = 11 - r
-	}
-	x += strconv.Itoa(d2)
+	x := digit(cpf)
 
 	if cpf == x {
 		return "Valid", nil
 	} else {
 		return "", errors.New("CPF Not Valid!")
 	}
+}
+
+func digit(cpf string) string {
+	w := 10
+	x := cpf[:9]
+	for range 2 {
+		d := 0
+		sum := 0
+		for _, v := range x {
+			p := runeToInt(v) * w
+			sum += p
+			w--
+		}
+		r := sum % 11
+
+		if r > 1 {
+			d = 11 - r
+		}
+		x += strconv.Itoa(d)
+		w = 11
+	}
+	return x
 }
