@@ -19,7 +19,7 @@ func runeToInt(x rune) int {
 }
 
 func validate(cpf string) (string, error) {
-	formatError := errors.New("invalid format")
+	formatError := errors.New("Invalid format")
 
 	// checks if too big
 	if len(cpf) > 14 {
