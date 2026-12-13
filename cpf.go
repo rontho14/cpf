@@ -88,9 +88,12 @@ func digit(cpf string) string {
 
 func generate() string {
 	cpf := ""
+	var builder strings.Builder
 	for range 9 {
 		n := rand.IntN(10)
-		cpf += strconv.Itoa(n)
+		builder.WriteString(strconv.Itoa(n))
 	}
-	return digit(cpf)
+	cpf = builder.String()
+	cpf = digit(cpf)
+	return cpf[0:3] + "." + cpf[3:6] + "." + cpf[6:9] + "-" + cpf[9:11]
 }
