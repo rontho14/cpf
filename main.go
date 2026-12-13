@@ -14,7 +14,7 @@ func main() {
 			fmt.Println(generate())
 		case "validate":
 			if len(os.Args) != 3 {
-				fmt.Println("Invalid format")
+				fmt.Println("Invalid")
 			} else {
 				cpf, err := validate(os.Args[2])
 				if err != nil {

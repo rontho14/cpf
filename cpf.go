@@ -19,7 +19,7 @@ func runeToInt(x rune) int {
 }
 
 func validate(cpf string) (string, error) {
-	formatError := errors.New("Invalid format")
+	formatError := errors.New("Invalid")
 
 	// checks if too big
 	if len(cpf) > 14 {
@@ -41,14 +41,14 @@ func validate(cpf string) (string, error) {
 
 	for n, v := range cpf {
 		if v < '0' || v > '9' {
-			return "", errors.New("Non numeric values")
+			return "", formatError
 		}
 		if n != 0 && int(v) == prev {
 			count++
 		}
 		prev = int(v)
 		if count == 10 {
-			return "", errors.New("All equal not allowed")
+			return "", formatError
 		}
 	}
 
@@ -61,7 +61,7 @@ func validate(cpf string) (string, error) {
 	if cpf == x {
 		return "Valid", nil
 	} else {
-		return "", errors.New("CPF Not Valid!")
+		return "", formatError
 	}
 }
 
