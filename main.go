@@ -34,7 +34,7 @@ func main() {
 				}
 			}
 		default:
-			fmt.Println("Unknown command")
+			fmt.Println("To use the CPF CLI, run either validate (cpf) or generate")
 		}
 	} else {
 		fmt.Println("Too many arguments")
