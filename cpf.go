@@ -12,21 +12,17 @@ func runeToInt(r rune) int {
 }
 
 func validate(cpf string) (string, error) {
-	formatError := errors.New("Invalid")
-
-	// checks if too big
-	if len(cpf) > 14 {
-		return "", formatError
-	}
+	invalidError := errors.New("Invalid")
+	malformedError := errors.New("Malformed")
 
 	// checks if its a formatted cpf and removes special characters
-	if len(cpf) > 2 && len(cpf) > 6 && len(cpf) > 10 {
+	if len(cpf) >= 11 && len(cpf) <= 14 {
 		if string(cpf[3]) == "." && string(cpf[7]) == "." && string(cpf[11]) == "-" {
 			cpf = strings.ReplaceAll(cpf, ".", "")
 			cpf = strings.ReplaceAll(cpf, "-", "")
 		}
 	} else {
-		return "", formatError
+		return "", malformedError
 	}
 
 	prev := 0
@@ -34,7 +30,7 @@ func validate(cpf string) (string, error) {
 
 	for n, v := range cpf {
 		if v < '0' || v > '9' {
-			return "", formatError
+			return "", malformedError
 		}
 		if n != 0 && int(v) == prev {
 			count++
@@ -46,7 +42,7 @@ func validate(cpf string) (string, error) {
 	}
 
 	if len(cpf) != 11 {
-		return "", formatError
+		return "", malformedError
 	}
 
 	x := digit(cpf)
@@ -54,7 +50,7 @@ func validate(cpf string) (string, error) {
 	if cpf == x {
 		return "Valid", nil
 	} else {
-		return "", formatError
+		return "", invalidError
 	}
 }
 
