@@ -16,13 +16,11 @@ func validate(cpf string) (string, error) {
 	malformedError := errors.New("Malformed")
 
 	// checks if its a formatted cpf and removes special characters
-	if len(cpf) >= 11 && len(cpf) <= 14 {
+	if len(cpf) > 12 && len(cpf) <= 14 {
 		if string(cpf[3]) == "." && string(cpf[7]) == "." && string(cpf[11]) == "-" {
 			cpf = strings.ReplaceAll(cpf, ".", "")
 			cpf = strings.ReplaceAll(cpf, "-", "")
 		}
-	} else {
-		return "", malformedError
 	}
 
 	prev := 0
