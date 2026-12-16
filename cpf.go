@@ -2,17 +2,10 @@ package main
 
 import (
 	"errors"
-	"fmt"
 	"math/rand/v2"
 	"strconv"
 	"strings"
 )
-
-func cpf(cpf string) {
-	for _, r := range cpf {
-		fmt.Println(string(r))
-	}
-}
 
 func runeToInt(r rune) int {
 	return int(r) - 48
