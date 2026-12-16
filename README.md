@@ -1,11 +1,11 @@
-# cpf-cli
+# cpf
 
 A command-line tool that generates and validates CPF numbers.
 
 ## Install
 
 ```
-go install github.com/rontho14/cpf-cli@latest
+go install github.com/rontho14/cpf@latest
 ```
 
 ## Usage
