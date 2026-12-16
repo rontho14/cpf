@@ -3,7 +3,6 @@ package main
 import (
 	"fmt"
 	"os"
-	"strings"
 )
 
 func main() {
@@ -37,7 +36,7 @@ func main() {
 					case "Invalid":
 						cpf = format(os.Args[2])
 						correct := digit(cpf)
-						fmt.Println("CPF digits are incorrect, the correct number is: ", correct[0:3]+"."+correct[3:6]+"."+correct[6:9]+"-"+correct[9:11])
+						fmt.Println("CPF digits are incorrect, the correct number is: ", prettify(correct))
 						e()
 					case "All equal not valid":
 						e()
@@ -55,16 +54,6 @@ func main() {
 		fmt.Println(usageLine)
 		e()
 	}
-}
-
-func format(cpf string) string {
-	if len(cpf) == 14 {
-		if string(cpf[3]) == "." && string(cpf[7]) == "." && string(cpf[11]) == "-" {
-			cpf = strings.ReplaceAll(cpf, ".", "")
-			cpf = strings.ReplaceAll(cpf, "-", "")
-		}
-	}
-	return cpf
 }
 
 func e() {

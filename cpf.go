@@ -11,17 +11,22 @@ func runeToInt(r rune) int {
 	return int(r) - 48
 }
 
-func validate(cpf string) (string, error) {
-	invalidError := errors.New("Invalid")
-	malformedError := errors.New("Malformed")
-
-	// checks if its a formatted cpf and removes special characters
+func format(cpf string) string {
 	if len(cpf) > 12 && len(cpf) <= 14 {
 		if string(cpf[3]) == "." && string(cpf[7]) == "." && string(cpf[11]) == "-" {
 			cpf = strings.ReplaceAll(cpf, ".", "")
 			cpf = strings.ReplaceAll(cpf, "-", "")
 		}
 	}
+	return cpf
+}
+
+func validate(cpf string) (string, error) {
+	invalidError := errors.New("Invalid")
+	malformedError := errors.New("Malformed")
+
+	// checks if its a formatted cpf and removes special characters
+	cpf = format(cpf)
 
 	prev := 0
 	count := 0
@@ -82,5 +87,9 @@ func generate() string {
 	}
 	cpf = builder.String()
 	cpf = digit(cpf)
+	return prettify(cpf)
+}
+
+func prettify(cpf string) string {
 	return cpf[0:3] + "." + cpf[3:6] + "." + cpf[6:9] + "-" + cpf[9:11]
 }
